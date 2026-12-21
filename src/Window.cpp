@@ -35,6 +35,16 @@ Window::Window(std::string windowName, unsigned int windowWidth,
   height_ = window_.getSize().y;
 }
 
+Window::Window(std::string windowName) : isRunning_(true), name_(windowName) {
+  window_.create(sf::VideoMode::getFullscreenModes()[0], windowName,
+                 sf::Style::Default, sf::State::Fullscreen);
+  setWindowActive();
+  gladLoadGL(sf::Context::getFunction);
+
+  width_ = window_.getSize().x;
+  height_ = window_.getSize().y;
+}
+
 Window::~Window() { window_.close(); }
 
 void Window::update() { handleEvents(); }
@@ -46,12 +56,24 @@ void Window::setFullscreen() {
   //  Create fullscreen window -> move OpenGL state over to new window -> set
   //  new window as active (?)
 }
+
 void Window::setWindowed(unsigned int windowWidth, unsigned int windowHeight) {
   window_.setSize({windowWidth, windowHeight});
+  width_ = windowWidth;
+  height_ = windowHeight;
 }
+
 void Window::setWindowedFullscreen() {
   window_.setPosition({-8, 0});
-  window_.setSize({sf::VideoMode::getDesktopMode().size});
+  sf::Vector2u size = sf::VideoMode::getDesktopMode().size;
+  window_.setSize({size});
+  width_ = size.x;
+  height_ = size.y;
+}
+
+void Window::setWindowName(std::string windowName) {
+  window_.setTitle(windowName);
+  name_ = windowName;
 }
 
 void Window::draw() { window_.display(); }
