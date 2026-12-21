@@ -10,6 +10,7 @@ public:
   Window();
   Window(std::string windowName, unsigned int windowWidth,
          unsigned int windowHeight);
+  Window(std::string windowName);
   ~Window();
 
   void update();
@@ -19,6 +20,8 @@ public:
   void setFullscreen();
   void setWindowed(unsigned int windowWidth, unsigned int windowHeight);
   void setWindowedFullscreen();
+
+  void setWindowName(std::string windowName);
 
   int getWidth() const;
   int getHeight() const;
